@@ -109,7 +109,7 @@ that modify application data.
 3. Configure the required application credentials.
 4. Open the project in IntelliJ IDEA.
 5. Run BugPriorityApplication.
-6. Open http://localhost:8080 in a browser.
+
 
 ## Future Enhancements
 
