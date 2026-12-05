@@ -129,3 +129,14 @@ automated, consistent and impact-based bug prioritization.
 ## License
 
 License not yet specified.
+
+## Application Screenshots
+
+### Dashboard
+![Dashboard](screenshots/dashboard.png)
+
+### Automated Bug Priority Queue
+![Bug Priority Queue](screenshots/bug-queue.png)
+
+### Interactive Bug Analytics
+![Bug Analytics](screenshots/analytics.png)
