@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BugPriority Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<header>
+    <h1>BugPriority</h1>
+    <p>Automated Bug Prioritization System</p>
+    <button type="button" id="logoutBtn" class="logout-btn">
+        Logout
+    </button>
+</header>
+
+<main>
+    <section class="stats">
+        <div class="card">
+            <h3>Total Bugs</h3>
+            <h2 id="totalBugs">0</h2>
+        </div>
+        <div class="card critical">
+            <h3>Critical Bugs</h3>
+            <h2 id="criticalBugs">0</h2>
+        </div>
+        <div class="card progress">
+            <h3>In Progress</h3>
+            <h2 id="progressBugs">0</h2>
+        </div>
+        <div class="card resolved">
+            <h3>Resolved</h3>
+            <h2 id="resolvedBugs">0</h2>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h2>Report a New Bug</h2>
+
+        <form id="bugForm">
+            <input id="title" type="text"
+                   placeholder="Bug title" maxlength="255" required>
+
+            <textarea id="description"
+                      placeholder="Bug description"
+                      maxlength="2000" required></textarea>
+
+            <label>Severity (1-5)</label>
+            <input id="severity" type="number"
+                   min="1" max="5" value="1" required>
+
+            <label>Business Impact (1-5)</label>
+            <input id="businessImpact" type="number"
+                   min="1" max="5" value="1" required>
+
+            <label>Frequency (1-5)</label>
+            <input id="frequency" type="number"
+                   min="1" max="5" value="1" required>
+
+            <label>Users Affected (1-5)</label>
+            <input id="usersAffected" type="number"
+                   min="1" max="5" value="1" required>
+
+            <label>Security Impact (1-5)</label>
+            <input id="securityImpact" type="number"
+                   min="1" max="5" value="1" required>
+
+            <label>
+                <input id="workaroundAvailable" type="checkbox">
+                Workaround Available
+            </label>
+
+            <button type="submit">Submit Bug</button>
+        </form>
+    </section>
+
+
+    <section class="bug-section">
+        <h2>Bug Priority Queue</h2>
+
+        <div class="filter-bar">
+            <input type="text" id="searchInput"
+                   placeholder="Search bugs by title...">
+
+            <select id="priorityFilter">
+                <option value="">All Priorities</option>
+                <option value="CRITICAL">Critical</option>
+                <option value="HIGH">High</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="LOW">Low</option>
+            </select>
+
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="OPEN">Open</option>
+                <option value="IN_PROGRESS">In Progress</option>
+                <option value="RESOLVED">Resolved</option>
+            </select>
+        </div>
+
+        <div id="bugList"></div>
+    </section>
+    <section class="analytics-section">
+
+        <h2>Bug Analytics</h2>
+        <button type="button" id="exportBtn" class="export-btn">
+            Download Bug Report (CSV)
+        </button>
+
+        <div class="charts-container">
+
+            <div class="chart-card">
+                <h3>Priority Distribution</h3>
+                <canvas id="priorityChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Bug Status Overview</h3>
+                <canvas id="statusChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <h3>Bug Reporting Trends</h3>
+                <canvas id="trendChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
